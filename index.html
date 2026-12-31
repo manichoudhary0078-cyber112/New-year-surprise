@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dearest Sister ❤️</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #050817;
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #17234a, #02030c 75%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+#intro h2 {
+  font-size: 27px;
+  color: #ffb9e7;
+  margin-bottom: 18px;
+}
+
+#intro p {
+  color: #ddd;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+button {
+  background: linear-gradient(45deg,#ff39a6,#8c5cff);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 17px;
+  box-shadow: 0 0 25px #bd55ff;
+  cursor: pointer;
+}
+
+#main {
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+#main.show { opacity: 1; }
+
+.small {
+  color: #ffd5ef;
+  font-size: 17px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 65px);
+  background: linear-gradient(90deg,#ffcf70,#ff74c8,#a68bff);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: glow 2s infinite alternate;
+  line-height: 1.2;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 5px #ff7acb); }
+  to { filter: drop-shadow(0 0 25px #ffb5e8); }
+}
+
+.subtitle {
+  margin: 20px 0;
+  color: #ffe4f4;
+  font-size: 19px;
+}
+
+.letter {
+  max-width: 520px;
+  width: 100%;
+  margin-top: 35px;
+  padding: 28px 22px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,190,230,.4);
+  border-radius: 22px;
+  box-shadow: 0 0 30px rgba(210,90,255,.18);
+  line-height: 1.9;
+  font-size: 16px;
+  color: #f8eafa;
+}
+
+.letter h2 {
+  color: #ff9cda;
+  margin-bottom: 18px;
+}
+
+.special {
+  margin-top: 30px;
+  color: #ffd2ec;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.heart {
+  font-size: 36px;
+  margin: 25px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to { transform: scale(1.25); }
+}
+
+footer {
+  margin-top: 40px;
+  color: #d9b9ed;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div id="intro">
+  <div style="font-size:55px">🎁</div>
+  <h2>A Little Surprise For You...</h2>
+  <p>Someone has a special message for you ❤️</p>
+  <button onclick="openSurprise()">Open Your Surprise ✨</button>
+</div>
+
+<div class="container" id="main">
+
+  <div class="small">✨ A NEW BEGINNING ✨</div>
+
+  <h1>Happy New Year<br>2027 ❤️</h1>
+
+  <p class="subtitle">
+    To My Dearest Sister 🌸
+  </p>
+
+  <div class="heart">💖</div>
+
+  <div class="letter">
+    <h2>Dear Sister ❤️</h2>
+
+    As we welcome 2027, I just want you to
+    remember one thing...
+
+    You are one of the most precious people
+    in my life. Your happiness matters,
+    your dreams matter, and YOU matter.
+
+    I know life isn't always easy.
+    Sometimes things get stressful,
+    sometimes you feel tired,
+    and sometimes everything feels too much.
+
+    But please remember that you don't
+    have to face every difficult moment alone.
+
+    No matter how many ups and downs life brings,
+    you will always have your brother cheering
+    for you, believing in you and supporting you.
+
+    I wish this new year brings you endless
+    happiness, beautiful memories, success,
+    peace and countless reasons to smile.
+
+    May every dream in your heart find its way
+    towards reality. 🌷
+
+    <div class="special">
+      You are not just my sister,<br>
+      You are my forever blessing. ❤️
+    </div>
+
+    <div class="heart">🫶</div>
+
+    <h2>One Last Thing...</h2>
+
+    Your brother is always here for you.
+    You don't need to carry every tension alone.
+    Whenever you need support, remember
+    that you have someone who believes in you.
+
+    <br><br>
+    <b>Lots of love, always! ❤️</b>
+  </div>
+
+  <footer>
+    Made with endless love ❤️<br>
+    From Your Brother
+    <br><br>
+    Welcome 2027 🎆
+  </footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let active = false;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+function burst(x,y) {
+  const colors = [
+    "#ff58bd","#ffe66d","#67e8ff",
+    "#bd82ff","#ff815f","#ffffff"
+  ];
+
+  for(let i=0;i<65;i++) {
+    const angle = Math.random()*Math.PI*2;
+    const speed = Math.random()*5+1;
+
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      life:80,
+      color:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  if(active && Math.random()<0.045) {
+    burst(
+      Math.random()*canvas.width,
+      Math.random()*canvas.height*0.65
+    );
+  }
+
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=0.035;
+    p.life--;
+
+    ctx.globalAlpha=Math.max(0,p.life/80);
+    ctx.fillStyle=p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,3,0,Math.PI*2);
+    ctx.fill();
+
+    if(p.life<=0) particles.splice(i,1);
+  });
+
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+function openSurprise() {
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").classList.add("show");
+  active=true;
+
+  for(let i=0;i<12;i++) {
+    setTimeout(()=>{
+      burst(
+        Math.random()*canvas.width,
+        Math.random()*canvas.height*0.6
+      );
+    },i*350);
+  }
+}
+</script>
+
+</body>
+</html>
